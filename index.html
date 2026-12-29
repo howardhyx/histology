@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>组织学切片识别 · 人体结构与功能</title>
+<style>
+:root{--ink:#20233c;--mid:#616780;--soft:#f4f5fb;--line:#dfe2ee;--violet:#5144c6;--wash:#eeecff;--green:#087861;--red:#be3a57;--num:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;background:none;border:0;cursor:pointer;border-radius:9px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s}
+button:hover{background:#edeff8}button:active{transform:translateY(1px)}button:focus-visible,select:focus-visible{outline:3px solid #998ff2;outline-offset:3px}button:disabled{opacity:.5;cursor:default}svg{width:19px;height:19px;flex-shrink:0;vertical-align:middle}h1,h2,h3,p{margin:0}button svg{pointer-events:none}small,.muted{color:var(--mid);font-size:13px}
+header{background:white;border-bottom:1px solid var(--line)}.bar,main{width:min(1180px,93%);margin:auto}.bar,.row,.brand,nav,.saved,.stats,.actions,.between,.trail{display:flex;align-items:center;gap:10px}.between,.bar{justify-content:space-between}.bar{min-height:78px}.brand{font-size:19px;font-weight:750;letter-spacing:.5px;line-height:1.35}.brand small{display:block;font-size:11px;font-weight:500;letter-spacing:2px;margin-top:3px}.logo{background:var(--violet);color:white;border-radius:13px;display:grid;place-items:center;width:43px;height:43px}.logo svg{width:29px;height:29px}nav{gap:5px}nav button{color:var(--mid);padding:9px 17px}nav .active,.sub{background:var(--wash);color:var(--violet);font-weight:650}.sub:hover,nav .active:hover{background:#e3dfff}.badge{font:600 13px var(--num);background:#e9ebf4;border-radius:7px;padding:3px 6px}.active .badge{background:white}
+.saved{font-size:12px;color:var(--mid);gap:6px}.saved svg{width:16px;height:16px;color:var(--green)}.help{padding:7px;color:var(--mid)}
+main{padding:clamp(22px,4.3vh,55px) 0 32px}.headline{margin-bottom:22px;align-items:flex-end}h1{font-size:28px;letter-spacing:-.6px;line-height:1.4}h2{font-size:22px;line-height:1.5}h3{font-size:17px}.headline p{font-size:14px;color:var(--mid);margin-top:5px}.stats{gap:21px;font-size:13px;color:var(--mid);padding-bottom:5px}.stats span{display:flex;align-items:center;gap:9px}.stats span+span{border-left:1px solid #d6d8e5;padding-left:21px}.stats b{font:600 20px/1 var(--num);color:var(--ink)}.stats span:last-child b{color:var(--violet)}
+.grid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(370px,1fr);gap:22px}.panel,.scope{background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:0 4px 14px #27205205}.scope{display:flex;flex-direction:column;background:#20233a;color:#fff;border:none;min-height:clamp(450px,60vh,650px);overflow:hidden;position:relative}.scope .top{padding:14px 19px 10px 23px;font-size:14px;color:#e2e3f3;letter-spacing:1px}.scope button{color:#eeedff;font-size:13px;background:#ffffff12;padding:6px 12px}.scope button:hover{background:#ffffff27}.scope button svg{width:16px}.field{margin:6px 24px 24px;flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(#ffffff12 .85px,transparent 1px) center center/16px 16px;min-height:300px}.field:before,.field:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#8486a3,#8486a3) left top/15px 1px no-repeat,linear-gradient(#8486a3,#8486a3) left top/1px 15px no-repeat,linear-gradient(#8486a3,#8486a3) right top/15px 1px no-repeat,linear-gradient(#8486a3,#8486a3) right top/1px 15px no-repeat}.field:after{transform:rotate(180deg)}.field canvas{width:calc(100% - 22px);height:calc(100% - 22px);position:absolute;object-fit:contain;cursor:zoom-in}.panel{padding:30px}.answer{display:flex;flex-direction:column}.stamp{font:600 15px var(--num);color:var(--violet);display:flex;align-items:baseline;gap:7px}.stamp strong{font:600 27px var(--num)}.stamp small{font:14px var(--num)}.mark{font-size:13px;color:var(--mid);padding:7px 9px}.on{color:var(--violet);background:var(--wash)}.track{height:4px;background:#edeef6;border-radius:6px;margin:17px 0 0;overflow:hidden}.track i{display:block;background:var(--violet);height:100%;border-radius:5px}.prompt{margin:clamp(21px,4.7vh,52px) 0 19px}.prompt p{color:var(--mid);font-size:13px;margin-top:7px}
+input,select{border:1.5px solid #cfd3e2;background:white;border-radius:10px;padding:13px 15px;outline:none}input{width:100%;min-width:0;font-size:17px;line-height:1.6}input:focus{border-color:#7569df;box-shadow:0 0 0 3px #5e50cf14}input::placeholder{color:#9599af;font-size:15px}input:read-only{background:#f7f8fc;color:#535972}.actions{margin-top:20px}.main,.outline{padding:12px 18px;font-size:15px;font-weight:600;border-radius:10px}.main{background:var(--violet);color:white}.main:hover{background:#4033b4}.outline{border:1px solid var(--line);background:white}.actions .main{flex:1}.tail{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mid);gap:6px}.tail button{font-size:13px;padding:8px 5px}.tail svg{width:16px}kbd{font:12px var(--num);border:1px solid var(--line);border-bottom-width:2px;color:#646880;padding:3px 6px;border-radius:5px;background:white}.trail{justify-content:center;color:var(--mid);margin-top:20px;font-size:13px;gap:7px}.trail svg{width:16px}
+.result{margin-top:15px;background:#e8f7f1;color:var(--green);border-radius:11px;padding:13px 15px;font-size:14px;overflow-wrap:anywhere}.result.bad{background:#fff0f3;color:var(--red)}.result b{font-size:17px}.result p{margin-top:4px;white-space:pre-wrap}.result .row{gap:6px}.result .row b{font-size:15px}.show-source{color:var(--violet);font-weight:600}.error{font-size:13px;color:var(--red)}
+dialog{border:none;padding:25px;border-radius:18px;width:min(500px,92vw);color:var(--ink);box-shadow:0 20px 70px #11132d36;max-height:90dvh}dialog::backdrop{background:#0d102987;backdrop-filter:blur(4px)}dialog .between{margin-bottom:15px}dialog p{margin:9px 0;color:var(--mid);font-size:14px}dialog.wide{width:min(1100px,96vw);padding:16px 20px}dialog img,dialog canvas{display:block;width:100%;height:70dvh;object-fit:contain}dialog canvas{background:#20233a;border-radius:10px}.close{padding:7px}.source-wrap{position:relative;width:100%;aspect-ratio:16/9;max-width:117vh;margin:auto}.source-wrap img{width:100%;height:auto}.crop{position:absolute;border:2px dashed #17273c;box-shadow:0 0 0 2px #fffe;pointer-events:none}
+.empty{text-align:center;padding:70px 24px}.empty>svg{width:46px;height:46px;color:var(--violet);margin-bottom:16px}.empty p{color:var(--mid);margin:9px 0 24px}.list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.item{padding:15px;border-radius:14px}.item canvas{width:100%;height:155px;object-fit:contain;background:#24273e;display:block;border-radius:9px;cursor:zoom-in;margin-bottom:14px}.item p{font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}.item .between{margin-top:9px;flex-wrap:wrap}.item button{font-size:13px;padding:5px 8px}.right{color:var(--green)}.wrong{color:var(--red)}.empty .main{min-width:155px}.options{display:grid;grid-template-columns:1fr 1fr;gap:18px}.options h2{margin:20px 0 10px}.options p{color:var(--mid);font-size:14px;min-height:60px}.options .main{width:100%;margin-top:22px}.tiles{display:flex;gap:6px;height:145px;background:#f3f3fa;border-radius:10px;overflow:hidden}.tiles canvas{width:0;flex:1;object-fit:cover;min-width:0}.time{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap;padding:16px 20px}.time input{width:85px;padding:6px 9px}.time span{color:var(--mid);font-size:13px}.clock{font:600 20px var(--num);color:var(--violet)}.numbers{display:flex;gap:6px;flex-wrap:wrap;margin-top:17px}.numbers button{padding:5px 0;width:31px;font:14px var(--num);border:1px solid var(--line);border-radius:6px}.numbers .filled{background:var(--wash);color:var(--violet)}.numbers .current{background:var(--violet);color:white}.hint{font-size:13px;margin-top:12px;color:var(--mid)}#notice{padding:10px 16px;text-align:center;font-size:14px;color:var(--red);background:#fff1f3}
+@media(max-width:1000px){.bar,main{width:94%}.grid{gap:15px;grid-template-columns:minmax(0,1.3fr) minmax(335px,1fr)}.answer{padding:22px}nav button{padding:8px 11px}.stats{gap:12px}.stats span+span{padding-left:12px}.list{grid-template-columns:1fr 1fr}.brand{font-size:17px}.logo{width:38px;height:38px}.saved{font-size:11px}}
+@media(max-width:800px){.bar{flex-wrap:wrap;gap:9px;padding:12px 0 9px}nav{order:3;width:100%;justify-content:space-around}nav button{flex:1;font-size:14px;padding:8px 4px}main{padding-top:18px}.grid{display:flex;flex-direction:column;gap:13px}.headline{margin-bottom:15px;align-items:center;flex-wrap:wrap;gap:12px}h1{font-size:23px}.headline p{font-size:13px}.scope{min-height:0;height:clamp(280px,42vh,480px);border-radius:14px}.field{min-height:0;margin:0 14px 14px}.scope .top{padding:9px 14px}.panel{border-radius:14px;padding:18px}.prompt{margin:18px 0 12px}.prompt h2{font-size:20px}.prompt p{margin-top:4px}.tail{padding-top:12px}.stats{gap:9px}.stats b{font-size:16px}.stats span{gap:4px;font-size:12px}.stats span+span{padding-left:9px}.stamp strong{font-size:22px}.track{margin-top:10px}.actions{margin-top:14px}.options{grid-template-columns:1fr}.options p{min-height:0}.tiles{height:110px}.hint,.trail{font-size:12px}.shortcut{display:none}.trail{margin-top:12px}dialog.wide{padding:10px}dialog canvas{height:63dvh}.list .item{padding:11px}}
+@media(max-width:560px){.list{grid-template-columns:1fr}.headline .stats{padding-bottom:0}.headline:has(.stats) p{display:none}.headline:has(.stats) h1{font-size:20px}.scope{height:36dvh;min-height:225px}.main,.outline{padding:11px 14px}.time{gap:8px}.time span{width:100%}.actions{gap:8px}.saved{gap:3px}.bar>.row{gap:3px}.brand small{font-size:10px}.trail{line-height:1.4}.item canvas{height:185px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><span class="logo" id="logo"></span><div>组织学切片识别<small>人体结构与功能</small></div></div><nav id="nav" aria-label="练习模式"></nav><div class="row"><span class="saved" id="saved"></span><button class="help" id="help" aria-label="使用说明" title="使用说明"></button></div></div></header>
+<div id="notice" hidden></div><main id="app"></main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<script id="assets" type="application/json">{"1":"images/1.webp","2":"images/2.webp","3":"images/3.webp","4":"images/4.webp","5":"images/5.webp","6":"images/6.webp","7":"images/7.webp","8":"images/8.webp","9":"images/9.webp","10":"images/10.webp","11":"images/11.webp","12":"images/12.webp","13":"images/13.webp","14":"images/14.webp","15":"images/15.webp","16":"images/16.webp","17":"images/17.webp","18":"images/18.webp","19":"images/19.webp","20":"images/20.webp","21":"images/21.webp","22":"images/22.webp","23":"images/23.webp","24":"images/24.webp","25":"images/25.webp","26":"images/26.webp","s1":"images/s1.webp","s2":"images/s2.webp","s3":"images/s3.webp","s4":"images/s4.webp","s5":"images/s5.webp","s6":"images/s6.webp","s7":"images/s7.webp","s8":"images/s8.webp","s9":"images/s9.webp","s10":"images/s10.webp","s11":"images/s11.webp","s12":"images/s12.webp","s13":"images/s13.webp","s14":"images/s14.webp","s15":"images/s15.webp","s16":"images/s16.webp","s17":"images/s17.webp","s18":"images/s18.webp","s19":"images/s19.webp","s20":"images/s20.webp","s21":"images/s21.webp","s22":"images/s22.webp","s23":"images/s23.webp","s24":"images/s24.webp","s25":"images/s25.webp","s26":"images/s26.webp","e133":"images/e133.jpg","e130":"images/e130.jpg","e131":"images/e131.jpg","e132":"images/e132.jpg","e135":"images/e135.jpg","e136":"images/e136.jpg","e137":"images/e137.jpg","e139":"images/e139.jpg","e140":"images/e140.jpg","e141":"images/e141.jpg"}</script>
+<script>
+const bank=[{"p":1,"a":"成纤维细胞","ask":"箭头所指的细胞叫什么？","r":[218,219,395,342],"id":"1-1-0","rect":[124,572,531,369]},{"p":1,"a":"成纤维细胞","ask":"箭头所指的细胞叫什么？","r":[258,245,362,320],"id":"1-1-1","rect":[244,650,312,225]},{"p":1,"a":"成纤维细胞","ask":"箭头所指的细胞叫什么？","r":[185,165,427,362],"id":"1-1-2","rect":[25,410,726,591]},{"p":1,"a":"成纤维细胞","ask":"箭头所指的细胞叫什么？","r":[241,183,371,394],"id":"1-1-3","rect":[193,464,390,633]},{"p":1,"a":"成纤维细胞","ask":"箭头所指的细胞叫什么？","r":[180,238,385,379],"id":"1-1-4","rect":[10,629,615,423]},{"p":1,"a":"成纤维细胞","ask":"箭头所指的细胞叫什么？","r":[201,113,507,430],"id":"1-1-5","rect":[73,254,918,951]},{"p":1,"a":"巨噬细胞","ask":"箭头所指的细胞叫什么？","r":[475,65,660,223],"id":"1-0-0","rect":[895,110,555,474]},{"p":1,"a":"巨噬细胞","ask":"箭头所指的细胞叫什么？","r":[515,79,632,176],"id":"1-0-1","rect":[1015,152,351,291]},{"p":1,"a":"巨噬细胞","ask":"箭头所指的细胞叫什么？","r":[395,32,724,262],"id":"1-0-2","rect":[655,11,987,690]},{"p":1,"a":"巨噬细胞","ask":"箭头所指的细胞叫什么？","r":[502,41,666,289],"id":"1-0-3","rect":[976,38,492,744]},{"p":1,"a":"巨噬细胞","ask":"箭头所指的细胞叫什么？","r":[443,92,703,242],"id":"1-0-4","rect":[799,191,780,450]},{"p":1,"a":"巨噬细胞","ask":"箭头所指的细胞叫什么？","r":[339,33,777,236],"id":"1-0-5","rect":[487,14,1314,609]},{"p":2,"a":"浆细胞","ask":"箭头所指的细胞叫什么？","r":[396,196,554,302],"id":"2-0-0","rect":[462,288,474,318]},{"p":2,"a":"浆细胞","ask":"箭头所指的细胞叫什么？","r":[459,299,575,395],"id":"2-0-1","rect":[651,597,348,288]},{"p":2,"a":"浆细胞","ask":"箭头所指的细胞叫什么？","r":[355,152,629,402],"id":"2-0-2","rect":[339,156,822,750]},{"p":2,"a":"浆细胞","ask":"箭头所指的细胞叫什么？","r":[433,237,521,294],"id":"2-0-3","rect":[573,411,264,171]},{"p":2,"a":"浆细胞","ask":"箭头所指的细胞叫什么？","r":[365,308,625,435],"id":"2-0-4","rect":[369,624,780,381]},{"p":2,"a":"浆细胞","ask":"箭头所指的细胞叫什么？","r":[412,222,552,392],"id":"2-0-5","rect":[510,366,420,510]},{"p":3,"a":"肥大细胞","ask":"箭头所指的细胞叫什么？","r":[318,83,466,179],"id":"3-0-0","rect":[279,17,444,288]},{"p":3,"a":"肥大细胞","ask":"箭头所指的细胞叫什么？","r":[465,245,624,381],"id":"3-0-1","rect":[720,503,477,408]},{"p":3,"a":"肥大细胞","ask":"箭头所指的细胞叫什么？","r":[236,80,560,263],"id":"3-0-2","rect":[33,8,972,549]},{"p":3,"a":"肥大细胞","ask":"箭头所指的细胞叫什么？","r":[366,174,711,421],"id":"3-0-3","rect":[423,290,1035,741]},{"p":3,"a":"肥大细胞","ask":"箭头所指的细胞叫什么？","r":[484,269,592,343],"id":"3-0-4","rect":[777,575,324,222]},{"p":3,"a":"肥大细胞","ask":"箭头所指的细胞叫什么？","r":[340,89,433,172],"id":"3-0-5","rect":[345,35,279,249]},{"p":4,"a":"嗜碱性粒细胞","ask":"图中央的细胞叫什么？","r":[250,310,351,401],"id":"4-0-0","rect":[144,664,303,273]},{"p":4,"a":"嗜碱性粒细胞","ask":"图中央的细胞叫什么？","r":[231,293,369,418],"id":"4-0-1","rect":[87,613,414,375]},{"p":4,"a":"嗜碱性粒细胞","ask":"图中央的细胞叫什么？","r":[223,305,376,446],"id":"4-0-2","rect":[63,649,459,423]},{"p":4,"a":"嗜碱性粒细胞","ask":"图中央的细胞叫什么？","r":[257,318,343,393],"id":"4-0-3","rect":[165,688,258,225]},{"p":4,"a":"嗜碱性粒细胞","ask":"图中央的细胞叫什么？","r":[211,260,361,451],"id":"4-0-4","rect":[27,514,450,573]},{"p":4,"a":"嗜碱性粒细胞","ask":"图中央的细胞叫什么？","r":[242,279,352,431],"id":"4-0-5","rect":[120,571,330,456]},{"p":4,"a":"中性粒细胞","ask":"图中央的细胞叫什么？","r":[360,203,476,317],"id":"4-1-0","rect":[474,343,348,342]},{"p":4,"a":"中性粒细胞","ask":"图中央的细胞叫什么？","r":[345,180,493,334],"id":"4-1-1","rect":[429,274,444,462]},{"p":4,"a":"中性粒细胞","ask":"图中央的细胞叫什么？","r":[321,202,489,319],"id":"4-1-2","rect":[357,340,504,351]},{"p":4,"a":"中性粒细胞","ask":"图中央的细胞叫什么？","r":[355,148,483,354],"id":"4-1-3","rect":[459,178,384,618]},{"p":4,"a":"中性粒细胞","ask":"图中央的细胞叫什么？","r":[340,191,479,322],"id":"4-1-4","rect":[414,307,417,393]},{"p":4,"a":"中性粒细胞","ask":"图中央的细胞叫什么？","r":[310,141,494,342],"id":"4-1-5","rect":[324,157,552,603]},{"p":4,"a":"淋巴细胞","ask":"图中央的细胞叫什么？","r":[489,239,573,317],"id":"4-2-0","rect":[861,451,252,234]},{"p":4,"a":"淋巴细胞","ask":"图中央的细胞叫什么？","r":[477,225,587,330],"id":"4-2-1","rect":[825,409,330,315]},{"p":4,"a":"淋巴细胞","ask":"图中央的细胞叫什么？","r":[472,236,591,318],"id":"4-2-2","rect":[810,442,357,246]},{"p":4,"a":"淋巴细胞","ask":"图中央的细胞叫什么？","r":[491,226,566,333],"id":"4-2-3","rect":[867,412,225,321]},{"p":4,"a":"淋巴细胞","ask":"图中央的细胞叫什么？","r":[475,213,594,335],"id":"4-2-4","rect":[819,373,357,366]},{"p":4,"a":"淋巴细胞","ask":"图中央的细胞叫什么？","r":[491,243,581,326],"id":"4-2-5","rect":[867,463,270,249]},{"p":4,"a":"单核细胞","ask":"图中央的细胞叫什么？","r":[587,165,713,295],"id":"4-3-0","rect":[1155,229,378,390]},{"p":4,"a":"单核细胞","ask":"图中央的细胞叫什么？","r":[568,146,737,305],"id":"4-3-1","rect":[1098,172,507,477]},{"p":4,"a":"单核细胞","ask":"图中央的细胞叫什么？","r":[571,120,752,346],"id":"4-3-2","rect":[1107,94,543,678]},{"p":4,"a":"单核细胞","ask":"图中央的细胞叫什么？","r":[580,155,749,287],"id":"4-3-3","rect":[1134,199,507,396]},{"p":4,"a":"单核细胞","ask":"图中央的细胞叫什么？","r":[586,94,718,342],"id":"4-3-4","rect":[1152,16,396,744]},{"p":4,"a":"单核细胞","ask":"图中央的细胞叫什么？","r":[555,133,750,315],"id":"4-3-5","rect":[1059,133,585,546]},{"p":4,"a":"嗜酸性粒细胞","ask":"图中央的细胞叫什么？","r":[490,332,584,420],"id":"4-4-0","rect":[864,730,282,264]},{"p":4,"a":"嗜酸性粒细胞","ask":"图中央的细胞叫什么？","r":[467,313,606,432],"id":"4-4-1","rect":[795,673,417,357]},{"p":4,"a":"嗜酸性粒细胞","ask":"图中央的细胞叫什么？","r":[448,320,624,452],"id":"4-4-2","rect":[738,694,528,396]},{"p":4,"a":"嗜酸性粒细胞","ask":"图中央的细胞叫什么？","r":[483,318,589,453],"id":"4-4-3","rect":[843,688,318,405]},{"p":4,"a":"嗜酸性粒细胞","ask":"图中央的细胞叫什么？","r":[461,330,595,421],"id":"4-4-4","rect":[777,724,402,273]},{"p":4,"a":"嗜酸性粒细胞","ask":"图中央的细胞叫什么？","r":[471,315,649,449],"id":"4-4-5","rect":[807,679,534,402]},{"p":4,"a":"红细胞","ask":"图中央的细胞叫什么？","r":[641,333,716,410],"id":"4-5-0","rect":[1317,733,225,231]},{"p":4,"a":"红细胞","ask":"图中央的细胞叫什么？","r":[605,313,748,437],"id":"4-5-1","rect":[1209,673,429,372]},{"p":4,"a":"红细胞","ask":"图中央的细胞叫什么？","r":[278,175,353,246],"id":"4-5-2","rect":[228,259,225,213]},{"p":4,"a":"红细胞","ask":"图中央的细胞叫什么？","r":[331,95,415,175],"id":"4-5-3","rect":[387,19,252,240]},{"p":4,"a":"红细胞","ask":"图中央的细胞叫什么？","r":[209,153,278,225],"id":"4-5-4","rect":[21,193,207,216]},{"p":4,"a":"红细胞","ask":"图中央的细胞叫什么？","r":[587,302,750,450],"id":"4-5-5","rect":[1155,640,489,444]},{"p":5,"a":"骨单位","ask":"图中的同心圆状结构叫什么？","r":[306,184,707,431],"id":"5-0-0","rect":[377,405,1203,741]},{"p":5,"a":"骨单位","ask":"图中的同心圆状结构叫什么？","r":[228,73,692,428],"id":"5-0-1","rect":[143,72,1392,1065]},{"p":5,"a":"骨单位","ask":"图中的同心圆状结构叫什么？","r":[387,133,770,433],"id":"5-0-2","rect":[620,252,1149,900]},{"p":5,"a":"骨单位","ask":"图中的同心圆状结构叫什么？","r":[333,269,679,432],"id":"5-0-3","rect":[458,660,1038,489]},{"p":5,"a":"骨单位","ask":"图中的同心圆状结构叫什么？","r":[190,164,756,420],"id":"5-0-4","rect":[29,345,1698,768]},{"p":5,"a":"骨单位","ask":"图中的同心圆状结构叫什么？","r":[264,58,755,386],"id":"5-0-5","rect":[251,27,1473,984]},{"p":6,"a":"破骨细胞","ask":"箭头所指的细胞叫什么？","r":[420,87,701,250],"id":"6-0-0","rect":[654,12,843,489]},{"p":6,"a":"破骨细胞","ask":"箭头所指的细胞叫什么？","r":[462,91,685,237],"id":"6-0-1","rect":[780,24,669,438]},{"p":6,"a":"破骨细胞","ask":"箭头所指的细胞叫什么？","r":[428,84,739,292],"id":"6-0-2","rect":[678,3,933,624]},{"p":6,"a":"破骨细胞","ask":"箭头所指的细胞叫什么？","r":[477,84,728,272],"id":"6-0-3","rect":[825,3,753,564]},{"p":6,"a":"破骨细胞","ask":"箭头所指的细胞叫什么？","r":[425,91,679,323],"id":"6-0-4","rect":[669,24,762,696]},{"p":6,"a":"破骨细胞","ask":"箭头所指的细胞叫什么？","r":[441,85,735,380],"id":"6-0-5","rect":[717,6,882,885]},{"p":6,"a":"成骨细胞","ask":"箭头所指的细胞叫什么？","r":[265,164,419,251],"id":"6-1-0","rect":[189,243,462,261]},{"p":6,"a":"成骨细胞","ask":"箭头所指的细胞叫什么？","r":[215,148,455,250],"id":"6-1-1","rect":[39,195,720,306]},{"p":6,"a":"成骨细胞","ask":"箭头所指的细胞叫什么？","r":[286,142,379,284],"id":"6-1-2","rect":[252,177,279,426]},{"p":6,"a":"成骨细胞","ask":"箭头所指的细胞叫什么？","r":[233,104,462,251],"id":"6-1-3","rect":[93,63,687,441]},{"p":6,"a":"成骨细胞","ask":"箭头所指的细胞叫什么？","r":[250,138,379,315],"id":"6-1-4","rect":[144,165,387,531]},{"p":6,"a":"成骨细胞","ask":"箭头所指的细胞叫什么？","r":[297,170,438,252],"id":"6-1-5","rect":[285,261,423,246]},{"p":6,"a":"骨细胞","ask":"箭头所指的细胞叫什么？","r":[354,231,495,331],"id":"6-2-0","rect":[456,444,423,300]},{"p":6,"a":"骨细胞","ask":"箭头所指的细胞叫什么？","r":[310,242,533,383],"id":"6-2-1","rect":[324,477,669,423]},{"p":6,"a":"骨细胞","ask":"箭头所指的细胞叫什么？","r":[367,163,481,375],"id":"6-2-2","rect":[495,240,342,636]},{"p":6,"a":"骨细胞","ask":"箭头所指的细胞叫什么？","r":[238,234,586,415],"id":"6-2-3","rect":[108,453,1044,543]},{"p":6,"a":"骨细胞","ask":"箭头所指的细胞叫什么？","r":[362,224,574,352],"id":"6-2-4","rect":[480,423,636,384]},{"p":6,"a":"骨细胞","ask":"箭头所指的细胞叫什么？","r":[286,229,698,446],"id":"6-2-5","rect":[252,438,1236,651]},{"p":7,"a":"骨骼肌纤维","ask":"图中是哪种肌纤维？","r":[230,84,520,265],"id":"7-0-0","rect":[33,20,870,543]},{"p":7,"a":"骨骼肌纤维","ask":"图中是哪种肌纤维？","r":[435,152,737,363],"id":"7-0-1","rect":[648,224,906,633]},{"p":7,"a":"骨骼肌纤维","ask":"图中是哪种肌纤维？","r":[252,244,582,457],"id":"7-0-2","rect":[99,500,990,639]},{"p":7,"a":"骨骼肌纤维","ask":"图中是哪种肌纤维？","r":[235,142,718,402],"id":"7-0-3","rect":[48,194,1449,780]},{"p":7,"a":"骨骼肌纤维","ask":"图中是哪种肌纤维？","r":[365,228,726,444],"id":"7-0-4","rect":[438,452,1083,648]},{"p":7,"a":"骨骼肌纤维","ask":"图中是哪种肌纤维？","r":[303,118,591,328],"id":"7-0-5","rect":[252,122,864,630]},{"p":8,"a":"闰盘","ask":"箭头所指的结构叫什么？","r":[425,172,670,298],"id":"8-0-0","rect":[702,403,735,378]},{"p":8,"a":"闰盘","ask":"箭头所指的结构叫什么？","r":[540,194,706,290],"id":"8-0-1","rect":[1047,469,498,288]},{"p":8,"a":"闰盘","ask":"箭头所指的结构叫什么？","r":[475,103,761,334],"id":"8-0-2","rect":[852,196,858,693]},{"p":8,"a":"闰盘","ask":"箭头所指的结构叫什么？","r":[372,125,741,365],"id":"8-0-3","rect":[543,262,1107,720]},{"p":8,"a":"闰盘","ask":"箭头所指的结构叫什么？","r":[522,147,754,371],"id":"8-0-4","rect":[993,328,696,672]},{"p":8,"a":"闰盘","ask":"箭头所指的结构叫什么？","r":[322,177,697,324],"id":"8-0-5","rect":[393,418,1125,441]},{"p":8,"a":"心肌纤维","ask":"图中是哪种肌纤维？","r":[201,49,574,263],"id":"8-1-0","rect":[30,34,1119,642]},{"p":8,"a":"心肌纤维","ask":"图中是哪种肌纤维？","r":[308,119,605,338],"id":"8-1-1","rect":[351,244,891,657]},{"p":8,"a":"心肌纤维","ask":"图中是哪种肌纤维？","r":[208,242,555,470],"id":"8-1-2","rect":[51,613,1041,684]},{"p":8,"a":"心肌纤维","ask":"图中是哪种肌纤维？","r":[414,257,750,480],"id":"8-1-3","rect":[669,658,1008,669]},{"p":8,"a":"心肌纤维","ask":"图中是哪种肌纤维？","r":[346,53,763,226],"id":"8-1-4","rect":[465,46,1251,519]},{"p":8,"a":"心肌纤维","ask":"图中是哪种肌纤维？","r":[219,162,593,408],"id":"8-1-5","rect":[84,373,1122,738]},{"p":9,"a":"神经元","ask":"箭头所指的细胞叫什么？","r":[247,190,523,380],"id":"9-0-0","rect":[82,273,828,570]},{"p":9,"a":"神经元","ask":"箭头所指的细胞叫什么？","r":[288,207,480,364],"id":"9-0-1","rect":[205,324,576,471]},{"p":9,"a":"神经元","ask":"箭头所指的细胞叫什么？","r":[226,111,556,418],"id":"9-0-2","rect":[19,36,990,921]},{"p":9,"a":"神经元","ask":"箭头所指的细胞叫什么？","r":[263,145,715,408],"id":"9-0-3","rect":[130,138,1356,789]},{"p":9,"a":"神经元","ask":"箭头所指的细胞叫什么？","r":[279,181,507,456],"id":"9-0-4","rect":[178,246,684,825]},{"p":9,"a":"神经元","ask":"箭头所指的细胞叫什么？","r":[233,218,630,391],"id":"9-0-5","rect":[40,357,1191,519]},{"p":10,"a":"郎飞结","ask":"方框标出的结构叫什么？","r":[335,168,549,285],"id":"10-0-0","rect":[399,272,642,351]},{"p":10,"a":"郎飞结","ask":"方框标出的结构叫什么？","r":[466,296,654,425],"id":"10-0-1","rect":[792,656,564,387]},{"p":10,"a":"郎飞结","ask":"方框标出的结构叫什么？","r":[243,104,617,313],"id":"10-0-2","rect":[123,80,1122,627]},{"p":10,"a":"郎飞结","ask":"方框标出的结构叫什么？","r":[348,278,735,454],"id":"10-0-3","rect":[438,602,1161,528]},{"p":10,"a":"郎飞结","ask":"方框标出的结构叫什么？","r":[276,123,677,432],"id":"10-0-4","rect":[222,137,1203,927]},{"p":10,"a":"郎飞结","ask":"方框标出的结构叫什么？","r":[371,145,510,295],"id":"10-0-5","rect":[507,203,417,450]},{"p":11,"a":"运动终板","ask":"方框标出的结构叫什么？","r":[253,126,405,256],"id":"11-0-0","rect":[114,89,456,390]},{"p":11,"a":"运动终板","ask":"方框标出的结构叫什么？","r":[224,99,518,322],"id":"11-0-1","rect":[27,8,882,669]},{"p":11,"a":"运动终板","ask":"方框标出的结构叫什么？","r":[267,140,479,235],"id":"11-0-2","rect":[156,131,636,285]},{"p":11,"a":"运动终板","ask":"方框标出的结构叫什么？","r":[234,110,678,401],"id":"11-0-3","rect":[57,41,1332,873]},{"p":11,"a":"运动终板","ask":"方框标出的结构叫什么？","r":[248,119,431,337],"id":"11-0-4","rect":[99,68,549,654]},{"p":11,"a":"运动终板","ask":"方框标出的结构叫什么？","r":[276,145,378,225],"id":"11-0-5","rect":[183,146,306,240]},{"p":12,"a":"触觉小体","ask":"方框标出的结构叫什么？","r":[364,211,508,368],"id":"12-0-0","rect":[502,384,432,471]},{"p":12,"a":"触觉小体","ask":"方框标出的结构叫什么？","r":[498,165,623,340],"id":"12-0-1","rect":[904,246,375,525]},{"p":12,"a":"触觉小体","ask":"方框标出的结构叫什么？","r":[386,162,625,378],"id":"12-0-2","rect":[568,237,717,648]},{"p":12,"a":"触觉小体","ask":"方框标出的结构叫什么？","r":[286,111,687,413],"id":"12-0-3","rect":[268,84,1203,906]},{"p":12,"a":"触觉小体","ask":"方框标出的结构叫什么？","r":[317,202,501,385],"id":"12-0-4","rect":[361,357,552,549]},{"p":12,"a":"触觉小体","ask":"方框标出的结构叫什么？","r":[502,113,713,377],"id":"12-0-5","rect":[916,90,633,792]},{"p":13,"a":"环层小体","ask":"圆圈标出的结构叫什么？","r":[289,144,519,361],"id":"13-0-0","rect":[210,149,690,651]},{"p":13,"a":"环层小体","ask":"圆圈标出的结构叫什么？","r":[257,104,552,404],"id":"13-0-1","rect":[114,29,885,900]},{"p":13,"a":"环层小体","ask":"圆圈标出的结构叫什么？","r":[226,121,704,386],"id":"13-0-2","rect":[21,80,1434,795]},{"p":13,"a":"环层小体","ask":"圆圈标出的结构叫什么？","r":[274,136,628,434],"id":"13-0-3","rect":[165,125,1062,894]},{"p":13,"a":"环层小体","ask":"圆圈标出的结构叫什么？","r":[239,151,533,412],"id":"13-0-4","rect":[60,170,882,783]},{"p":13,"a":"环层小体","ask":"圆圈标出的结构叫什么？","r":[277,101,727,363],"id":"13-0-5","rect":[174,20,1350,786]},{"p":14,"a":"中动脉","ask":"图中是哪一种血管？","r":[222,116,445,456],"id":"14-0-0","rect":[60,48,669,1020]},{"p":14,"a":"中动脉","ask":"图中是哪一种血管？","r":[397,103,711,460],"id":"14-0-1","rect":[585,9,942,1071]},{"p":14,"a":"中动脉","ask":"图中是哪一种血管？","r":[304,116,534,437],"id":"14-0-2","rect":[306,48,690,963]},{"p":14,"a":"中动脉","ask":"图中是哪一种血管？","r":[209,102,643,418],"id":"14-0-3","rect":[21,6,1302,948]},{"p":14,"a":"中动脉","ask":"图中是哪一种血管？","r":[492,110,745,451],"id":"14-0-4","rect":[870,30,759,1023]},{"p":14,"a":"中动脉","ask":"图中是哪一种血管？","r":[249,131,727,464],"id":"14-0-5","rect":[141,93,1434,999]},{"p":15,"a":"赫林体","ask":"箭头所指的结构叫什么？","r":[225,111,405,243],"id":"15-0-0","rect":[51,67,540,396]},{"p":15,"a":"赫林体","ask":"箭头所指的结构叫什么？","r":[208,235,391,365],"id":"15-0-1","rect":[0,439,549,390]},{"p":15,"a":"赫林体","ask":"箭头所指的结构叫什么？","r":[209,94,471,393],"id":"15-0-2","rect":[3,16,786,897]},{"p":15,"a":"赫林体","ask":"箭头所指的结构叫什么？","r":[215,93,516,275],"id":"15-0-3","rect":[21,13,903,546]},{"p":15,"a":"赫林体","ask":"箭头所指的结构叫什么？","r":[208,205,544,445],"id":"15-0-4","rect":[0,349,1008,720]},{"p":15,"a":"赫林体","ask":"箭头所指的结构叫什么？","r":[208,99,687,374],"id":"15-0-5","rect":[0,31,1437,825]},{"p":16,"a":"甲状腺","ask":"这是哪一个器官？","r":[324,115,578,320],"id":"16-0-0","rect":[287,99,762,615]},{"p":16,"a":"甲状腺","ask":"这是哪一个器官？","r":[234,207,502,410],"id":"16-0-1","rect":[17,375,804,609]},{"p":16,"a":"甲状腺","ask":"这是哪一个器官？","r":[456,205,751,398],"id":"16-0-2","rect":[683,369,885,579]},{"p":16,"a":"甲状腺","ask":"这是哪一个器官？","r":[252,95,639,409],"id":"16-0-3","rect":[71,39,1161,942]},{"p":16,"a":"甲状腺","ask":"这是哪一个器官？","r":[356,170,536,326],"id":"16-0-4","rect":[383,264,540,468]},{"p":16,"a":"甲状腺","ask":"这是哪一个器官？","r":[286,201,674,419],"id":"16-0-5","rect":[173,357,1164,654]},{"p":17,"a":"肾上腺","ask":"这是哪一个器官？","r":[205,108,424,440],"id":"17-0-0","rect":[22,12,657,996]},{"p":17,"a":"肾上腺","ask":"这是哪一个器官？","r":[385,115,704,430],"id":"17-0-1","rect":[562,33,957,945]},{"p":17,"a":"肾上腺","ask":"这是哪一个器官？","r":[304,119,532,380],"id":"17-0-2","rect":[319,45,684,783]},{"p":17,"a":"肾上腺","ask":"这是哪一个器官？","r":[214,108,618,352],"id":"17-0-3","rect":[49,12,1212,732]},{"p":17,"a":"肾上腺","ask":"这是哪一个器官？","r":[451,111,734,412],"id":"17-0-4","rect":[760,21,849,903]},{"p":17,"a":"肾上腺","ask":"这是哪一个器官？","r":[245,117,679,439],"id":"17-0-5","rect":[142,39,1302,966]},{"p":18,"a":"胃","ask":"这是哪一个器官？","r":[281,82,503,298],"id":"18-0-0","rect":[15,31,666,648]},{"p":18,"a":"胃","ask":"这是哪一个器官？","r":[387,92,669,378],"id":"18-0-1","rect":[333,61,846,858]},{"p":18,"a":"胃","ask":"这是哪一个器官？","r":[290,201,580,444],"id":"18-0-2","rect":[42,388,870,729]},{"p":18,"a":"胃","ask":"这是哪一个器官？","r":[469,183,668,447],"id":"18-0-3","rect":[579,334,597,792]},{"p":18,"a":"胃","ask":"这是哪一个器官？","r":[306,99,571,416],"id":"18-0-4","rect":[90,82,795,951]},{"p":18,"a":"胃","ask":"这是哪一个器官？","r":[282,119,665,334],"id":"18-0-5","rect":[18,142,1149,645]},{"p":19,"a":"十二指肠","ask":"这是哪一个器官？","r":[494,71,639,448],"id":"19-0-0","rect":[756,32,435,1131]},{"p":19,"a":"十二指肠","ask":"这是哪一个器官？","r":[249,83,442,406],"id":"19-0-1","rect":[21,68,579,969]},{"p":19,"a":"十二指肠","ask":"这是哪一个器官？","r":[379,72,601,428],"id":"19-0-2","rect":[411,35,666,1068]},{"p":19,"a":"十二指肠","ask":"这是哪一个器官？","r":[519,65,721,388],"id":"19-0-3","rect":[831,14,606,969]},{"p":19,"a":"十二指肠","ask":"这是哪一个器官？","r":[258,77,569,442],"id":"19-0-4","rect":[48,50,933,1095]},{"p":19,"a":"十二指肠","ask":"这是哪一个器官？","r":[340,92,717,409],"id":"19-0-5","rect":[294,95,1131,951]},{"p":20,"a":"结肠","ask":"这是哪一个器官？","r":[270,71,445,417],"id":"20-0-0","rect":[50,32,525,1038]},{"p":20,"a":"结肠","ask":"这是哪一个器官？","r":[433,74,605,451],"id":"20-0-1","rect":[539,41,516,1131]},{"p":20,"a":"结肠","ask":"这是哪一个器官？","r":[507,67,719,393],"id":"20-0-2","rect":[761,20,636,978]},{"p":20,"a":"结肠","ask":"这是哪一个器官？","r":[275,130,633,445],"id":"20-0-3","rect":[65,209,1074,945]},{"p":20,"a":"结肠","ask":"这是哪一个器官？","r":[322,65,689,338],"id":"20-0-4","rect":[206,14,1101,819]},{"p":20,"a":"结肠","ask":"这是哪一个器官？","r":[349,88,529,455],"id":"20-0-5","rect":[287,83,540,1101]},{"p":21,"a":"胰","ask":"这是哪一个器官？","r":[447,209,693,448],"id":"21-0-0","rect":[649,378,738,717]},{"p":21,"a":"胰","ask":"这是哪一个器官？","r":[485,279,651,451],"id":"21-0-1","rect":[763,588,498,516]},{"p":21,"a":"胰","ask":"这是哪一个器官？","r":[353,169,661,453],"id":"21-0-2","rect":[367,258,924,852]},{"p":21,"a":"胰","ask":"这是哪一个器官？","r":[462,116,729,457],"id":"21-0-3","rect":[694,99,801,1023]},{"p":21,"a":"胰","ask":"这是哪一个器官？","r":[251,137,674,446],"id":"21-0-4","rect":[61,162,1269,927]},{"p":21,"a":"胰","ask":"这是哪一个器官？","r":[393,246,727,443],"id":"21-0-5","rect":[487,489,1002,591]},{"p":22,"a":"肝","ask":"这是哪一个器官？","r":[372,173,601,363],"id":"22-0-0","rect":[390,253,687,570]},{"p":22,"a":"肝","ask":"这是哪一个器官？","r":[263,104,566,417],"id":"22-0-1","rect":[63,46,909,939]},{"p":22,"a":"肝","ask":"这是哪一个器官？","r":[422,134,717,413],"id":"22-0-2","rect":[540,136,885,837]},{"p":22,"a":"肝","ask":"这是哪一个器官？","r":[284,167,694,441],"id":"22-0-3","rect":[126,235,1230,822]},{"p":22,"a":"肝","ask":"这是哪一个器官？","r":[318,94,646,354],"id":"22-0-4","rect":[228,16,984,780]},{"p":22,"a":"肝","ask":"这是哪一个器官？","r":[392,150,587,399],"id":"22-0-5","rect":[450,184,585,747]},{"p":23,"a":"肺","ask":"这是哪一个器官？","r":[421,92,763,385],"id":"23-0-0","rect":[708,146,1026,879]},{"p":23,"a":"肺","ask":"这是哪一个器官？","r":[192,53,450,288],"id":"23-0-1","rect":[21,29,774,705]},{"p":23,"a":"肺","ask":"这是哪一个器官？","r":[220,230,511,473],"id":"23-0-2","rect":[105,560,873,729]},{"p":23,"a":"肺","ask":"这是哪一个器官？","r":[482,132,756,327],"id":"23-0-3","rect":[891,266,822,585]},{"p":23,"a":"肺","ask":"这是哪一个器官？","r":[345,184,746,451],"id":"23-0-4","rect":[480,422,1203,801]},{"p":23,"a":"肺","ask":"这是哪一个器官？","r":[240,75,574,331],"id":"23-0-5","rect":[165,95,1002,768]},{"p":24,"a":"肾","ask":"这是哪一个器官？","r":[308,149,642,435],"id":"24-0-0","rect":[284,198,1002,858]},{"p":24,"a":"肾","ask":"这是哪一个器官？","r":[225,98,571,440],"id":"24-0-1","rect":[35,45,1038,1026]},{"p":24,"a":"肾","ask":"这是哪一个器官？","r":[395,126,739,414],"id":"24-0-2","rect":[545,129,1032,864]},{"p":24,"a":"肾","ask":"这是哪一个器官？","r":[340,172,601,411],"id":"24-0-3","rect":[380,267,783,717]},{"p":24,"a":"肾","ask":"这是哪一个器官？","r":[264,91,712,400],"id":"24-0-4","rect":[152,24,1344,927]},{"p":24,"a":"肾","ask":"这是哪一个器官？","r":[249,190,668,441],"id":"24-0-5","rect":[107,321,1257,753]},{"p":25,"a":"睾丸","ask":"这是哪一个器官？","r":[414,164,751,397],"id":"25-0-0","rect":[618,243,1011,699]},{"p":25,"a":"睾丸","ask":"这是哪一个器官？","r":[233,153,566,433],"id":"25-0-1","rect":[75,210,999,840]},{"p":25,"a":"睾丸","ask":"这是哪一个器官？","r":[318,114,735,441],"id":"25-0-2","rect":[330,93,1251,981]},{"p":25,"a":"睾丸","ask":"这是哪一个器官？","r":[222,196,674,409],"id":"25-0-3","rect":[42,339,1356,639]},{"p":25,"a":"睾丸","ask":"这是哪一个器官？","r":[484,170,752,435],"id":"25-0-4","rect":[828,261,804,795]},{"p":25,"a":"睾丸","ask":"这是哪一个器官？","r":[288,146,623,359],"id":"25-0-5","rect":[240,189,1005,639]},{"p":26,"a":"卵巢","ask":"这是哪一个器官？","r":[307,118,624,400],"id":"26-0-0","rect":[246,37,951,846]},{"p":26,"a":"卵巢","ask":"这是哪一个器官？","r":[371,151,541,322],"id":"26-0-1","rect":[438,136,510,513]},{"p":26,"a":"卵巢","ask":"这是哪一个器官？","r":[274,128,554,412],"id":"26-0-2","rect":[147,67,840,852]},{"p":26,"a":"卵巢","ask":"这是哪一个器官？","r":[387,119,707,425],"id":"26-0-3","rect":[486,40,960,918]},{"p":26,"a":"卵巢","ask":"这是哪一个器官？","r":[234,113,663,371],"id":"26-0-4","rect":[27,22,1287,774]},{"p":26,"a":"卵巢","ask":"这是哪一个器官？","r":[334,148,606,437],"id":"26-0-5","rect":[327,127,816,867]},{"p":16,"a":"甲状腺","ask":"这是哪一个器官？","n":133,"id":"e133"},{"p":6,"a":"破骨细胞","ask":"箭头所指的细胞叫什么？","n":130,"id":"e130"},{"p":25,"a":"睾丸","ask":"这是哪一个器官？","n":131,"id":"e131"},{"p":10,"a":"郎飞结","ask":"方框标出的结构叫什么？","n":132,"id":"e132"},{"p":1,"a":"成纤维细胞","ask":"箭头所指的细胞叫什么？","n":135,"id":"e135"},{"p":23,"a":"肺","ask":"这是哪一个器官？","n":136,"id":"e136"},{"p":8,"a":"闰盘","ask":"箭头所指的结构叫什么？","n":137,"id":"e137"},{"p":21,"a":"胰","ask":"这是哪一个器官？","n":139,"id":"e139"},{"p":4,"a":"中性粒细胞","ask":"图中央的细胞叫什么？","n":140,"id":"e140"},{"p":19,"a":"十二指肠","ask":"这是哪一个器官？","n":141,"id":"e141"}], photos=JSON.parse(document.getElementById('assets').textContent)
+</script>
+<script>'use strict'
+const $=id=>document.getElementById(id),app=$('app'),modal=$('modal')
+const glyph={
+ logo:'<path d="m9 3 5 3-4 7-5-3zM11 2l4 2M6 11l-1 2 2 1 1-2M14 8a6.7 6.7 0 0 1-.7 13M3 21h18M3 17h10M6 17v4"/>',
+ shuffle:'<path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2.5 0 4-2.2 5-4m4-6c1-1.5 2.5-2 4-2h3m-3-3 3 3-3 3"/>',
+ paper:'<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="M9 11h6M9 15h5"/>',
+ book:'<path d="M5 19V5q0-2 2-2h12v18H7a2 2 0 1 1 0-4h12M10 3v8l2-2 2 2V3"/>',
+ save:'<path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M4 13h16l-2-9H6zM9 17h6M9 8l2 2 4-4"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.5 2.2Q12 12.4 12 14m0 3h.01"/>',
+ scope:'<path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4"/><circle cx="12" cy="12" r="5"/>',
+ zoom:'<path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6M4 4l5 5m6 6 5 5"/>',
+ mark:'<path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4z"/>',
+ yes:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ no:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
+ go:'<path d="M4 12h16m-6-6 6 6-6 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/>',
+ enter:'<path d="M20 5v10H4m5-5-5 5 5 5"/>'
+}
+const ic=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+glyph[n]+'</svg>'
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const pad=n=>String(n).padStart(2,'0'), fmt=t=>pad(Math.floor(t/60))+':'+pad(t%60)
+const questions=Object.fromEntries(bank.map(q=>[q.id,q])),ids=bank.filter(q=>!q.n).map(q=>q.id),past=bank.filter(q=>q.n).map(q=>q.id)
+const KEY='histo.exam.local.v1'
+let state={book:{},normal:null,exam:null,minutes:0},screen='normal',retry=null,fr=false
+function fail(){fr=true;$('notice').hidden=false;$('notice').textContent='当前浏览器无法保存记录。请使用普通窗口并允许本地存储，关闭本页后新记录可能丢失。';$('saved').textContent='未保存'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{fail()}}
+try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&d.book)state=d}catch{fail()}
+function shuffle(list){
+ let arr=list.slice()
+ for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+ return arr
+}
+function sequence(pool){
+ const left=shuffle(pool),out=[]
+ while(left.length){
+  const recent=new Set(out.slice(-6).map(id=>questions[id].a))
+  let k=left.findIndex(id=>!recent.has(questions[id].a))
+  if(k<0)k=0
+  out.push(left.splice(k,1)[0])
+ }
+ return out
+}
+function round(pool){return {order:sequence(pool),index:0,ok:0,count:0,draft:'',checked:false,seen:false}}
+if(!state.normal||state.normal.order.some(id=>!questions[id]))state.normal=round(ids)
+if(state.exam&&!state.exam.done)screen='exam'
+$('logo').innerHTML=ic('logo');$('help').innerHTML=ic('help')
+if(!fr)$('saved').innerHTML=ic('save')+'本机自动保存'
+function button(action,text,cls='',attr=''){return '<button type="button" data-act="'+action+'" class="'+cls+'" '+attr+'>'+text+'</button>'}
+function nav(){
+ const mode=screen==='normal'?0:['setup','exam','result'].includes(screen)?1:2
+ $('nav').innerHTML=['随机练习','模拟考试','错题本'].map((s,i)=>button(['normal','setup','book'][i],ic(['shuffle','paper','book'][i])+s+(i===2?' <span class="badge">'+Object.keys(state.book).length+'</span>':''),mode===i?'active':'',mode===i?'aria-current="page"':'')).join('')
+}
+function dialog(title,body,wide=false){
+ modal.className=wide?'wide':''
+ modal.innerHTML='<div class="between"><h3 id="dialogTitle">'+title+'</h3>'+button('close',ic('close'),'close','aria-label="关闭"')+'</div>'+body
+ modal.showModal()
+}
+modal.onclick=e=>{if(e.target===modal){let b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}}
+$('help').onclick=()=>dialog('练习说明','<p><b>随机练习</b>　26 张原图中有 35 个标准名称，每个名称设置 6 个取景，共 210 题。每轮打乱顺序，跳过的题不计分。</p><p><b>判分规则</b>　逐字匹配范围原文，多字、漏字、空格或同义词都会判错。按 Enter 提交，再按一次进入下一题。查看答案算作未答对。</p><p><b>模拟考试</b>　从题库抽 10 个不同考点，或选 23 级资料第 19–21 页收录的 10 题。交卷后统一判分，空题计错。</p><p><b>错题本</b>　答错自动收录，也可手动添加。重练不会自动删除。请使用同一设备和浏览器访问本站。错题和进度仅保存在此浏览器，与离线版和其他设备独立。无痕模式或清理网站数据可能导致记录丢失。</p>')
+async function draw(c,q){
+ const im=new Image();im.src=photos[q.n?q.id:q.p]
+ try{await im.decode()}catch{
+  if(c.isConnected){
+   c.width=560;c.height=280
+   const ctx=c.getContext('2d');ctx.fillStyle='#626685';ctx.fillRect(0,0,560,280);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='20px sans-serif';ctx.fillText('图片加载失败，点击重试',280,146)
+   c.addEventListener('click',e=>{e.stopPropagation();draw(c,q)},{once:true})
+  }
+  return
+ }
+ const [x,y,w,h]=q.rect||[0,0,im.width,im.height]
+ c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h)
+}
+function zoom(id){
+ dialog('放大查看','<canvas id="large" aria-label="放大后的题图"></canvas>',true);draw($('large'),questions[id])
+}
+function source(id){
+ const q=questions[id],r=q.r
+ const overlay=r?'<div class="crop" style="left:'+r[0]/9.6+'%;top:'+r[1]/5.4+'%;width:'+(r[2]-r[0])/9.6+'%;height:'+(r[3]-r[1])/5.4+'%"></div>':''
+ dialog('考试范围 · 第 '+q.p+' 页　'+q.a,'<div class="source-wrap"><img alt="带原文标注的完整切片" src="'+photos['s'+q.p]+'">'+overlay+'</div><p>'+(r?'虚线框标出本题取景范围。':'题图取自 23 级资料收录的考试题，上方为考试范围对应原页。')+'</p>',true)
+}
+function mark(id,wrong=false,value=''){
+ const item=state.book[id]||{many:0}
+ if(wrong){item.many++;item.last=value}
+ state.book[id]=item;save();nav()
+}
+function bookmark(id){
+ return button('mark',ic('mark')+(state.book[id]?'已收录':'加入错题本'),'mark'+(state.book[id]?' on':''),'aria-pressed="'+!!state.book[id]+'" title="'+(state.book[id]?'从错题本移除':'加入错题本')+'"')
+}
+function title(name,sub,right=''){return '<div class="between headline"><div><h1>'+name+'</h1><p>'+sub+'</p></div>'+right+'</div>'}
+function stats(s){return '<div class="stats"><span>已答 <b>'+s.count+'</b></span><span>答对 <b>'+s.ok+'</b></span><span>正确率 <b>'+(s.count?Math.round(s.ok/s.count*100)+'%':'—')+'</b></span></div>'}
+function view(id){
+ return '<div class="scope"><div class="between top"><span class="row">'+ic('scope')+'切片视野</span>'+button('zoom:'+id,ic('zoom')+'放大查看')+'</div><div class="field"><canvas id="pic" data-act="zoom:'+id+'" aria-label="本题切片局部"></canvas></div></div>'
+}
+function head(s,extra){
+ return '<div class="between"><span class="stamp">Q <strong>'+pad(s.index+1)+'</strong><small>/ '+s.order.length+'</small></span>'+extra+'</div><div class="track"><i style="width:'+100*(s.index+1)/s.order.length+'%"></i></div>'
+}
+function form(q,value,locked=false){
+ return '<div class="prompt"><h2 id="prompt">'+q.ask+'</h2><p>请按考试范围原文填写，逐字判分。</p></div><input id="ans" aria-labelledby="prompt" placeholder="输入名称" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" '+(locked?'readonly':'')+' value="'+esc(value)+'"><p id="error" class="error" role="alert"></p>'
+}
+function focusInput(){if($('ans')&&!$('ans').readOnly&&matchMedia('(pointer:fine)').matches)$('ans').focus({preventScroll:true})}
+function current(){return screen==='retry'?retry:screen==='exam'?state.exam:state.normal}
+function practice(){
+ const s=current(),review=screen==='retry',id=s.order[s.index],q=questions[id]
+ if(!q){
+ app.innerHTML=title(review?'本次重练完成':'本轮练习完成','共 '+s.order.length+' 题，跳过 '+(s.order.length-s.count)+' 题。',stats(s))+'<div class="panel empty">'+ic('yes')+'<h2>答对 '+s.ok+' 题</h2><p>答错的题已收录，可随时回看或重练。</p><div class="row" style="justify-content:center">'+button('book','查看错题本','outline')+button(review?'normal':'again',review?'返回随机练习':'再来一轮','main')+'</div></div>';return
+ }
+ const last=s.index===s.order.length-1
+ let feed='',ok=s.draft===q.a&&!s.seen
+ if(s.checked){
+ feed='<div role="status" class="result '+(ok?'':'bad')+'"><div class="row">'+ic(ok?'yes':'no')+'<b>'+(ok?'回答正确':s.seen?'已查看答案':'回答错误')+'</b></div><p>标准答案　<b>'+q.a+'</b></p>'+(!ok?'<p>'+(state.book[id]?'已收录到错题本':'已移出错题本')+(s.draft!==s.draft.trim()?' · 注意首尾空格':'')+'</p>':'')+'</div>'
+ }
+ app.innerHTML=title(review?'错题重练':'随机练习',review?'按本次选中的截图重练，答对后仍会保留。':'26 张原图 · 35 个标准名称 · 210 道局部截图题',stats(s))+
+ '<div class="grid">'+view(id)+'<section class="panel answer">'+head(s,bookmark(id))+form(q,s.draft,s.checked)+feed+
+ '<div class="actions">'+(s.checked?button('next',(last?'查看本轮结果':'下一题')+ic('go'),'main'):button('check','提交答案 '+ic('enter'),'main')+button('next',last?'跳过并结束':'下一题 '+ic('go'),'outline'))+'</div>'+
+ '<div class="tail">'+(s.checked?button('source:'+id,ic('img')+'回看原图 · 第 '+q.p+' 页','show-source'):button('reveal',ic('eye')+'查看答案'))+
+ (review?button('book','返回错题本'):'<span class="shortcut"><kbd>Enter</kbd> '+(s.checked?'继续':'提交')+'</span>')+'</div></section></div>'+
+ '<div class="trail">'+ic('shuffle')+(review?'本次随机重练 '+s.order.length+' 道题':'本轮随机不重复，答错自动收录到错题本')+'</div>'
+ draw($('pic'),q);focusInput()
+}
+function grade(seen){
+ const s=current(),id=s.order[s.index]
+ if(s.checked||!id)return
+ s.draft=$('ans').value
+ if(!seen&&!s.draft){$('error').textContent='请先输入答案，或点「下一题」跳过。';$('ans').focus();return}
+ s.seen=seen;s.checked=true;s.count++
+ if(!seen&&s.draft===questions[id].a)s.ok++
+ else mark(id,true,seen?'':s.draft)
+ render(false)
+ if(matchMedia('(max-width:800px)').matches)app.querySelector('.answer').scrollIntoView({block:'nearest'})
+}
+function next(){
+ const s=current()
+ if(!s.order[s.index])return
+ s.index++;s.checked=false;s.draft='';s.seen=false;render()
+}
+function displayValue(val){return val?esc(val).replaceAll(' ','␣').replaceAll('　','□'):'未作答'}
+function list(pool,exam=false){
+ if(!pool.length)return ''
+ return '<div class="list">'+pool.map((id,i)=>{
+ const q=questions[id],b=state.book[id],val=exam?state.exam.answers[i]:b.last,ok=val===q.a
+ return '<article class="item panel"><canvas data-q="'+id+'" data-act="zoom:'+id+'" aria-label="题图"></canvas><div class="between"><h3>'+(exam?pad(i+1)+'　':'')+q.a+'</h3>'+(exam?'<b class="'+(ok?'right':'wrong')+'">'+(ok?'正确':'错误')+'</b>':'<small>'+(b.many?'答错 '+b.many+' 次':'手动收录')+'</small>')+'</div><p class="muted">'+(exam?'你的答案　'+displayValue(val):b.many?'上次错答　'+displayValue(val):'尚无错答记录')+'</p><div class="between">'+button('source:'+id,ic('img')+'原图','show-source')+button('single:'+id,'重练','sub')+(b?button('remove:'+id,'移除','muted'):button('collect:'+id,'加入错题本','muted'))+'</div></article>'
+ }).join('')+'</div>'
+}
+let observer
+function fill(){
+ observer?.disconnect()
+ observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   const c=entry.target
+   if(entry.isIntersecting)draw(c,questions[c.dataset.q])
+   else if(!c.closest('.tiles')){c.width=0;c.height=0}
+  }
+ },{rootMargin:'450px'})
+ app.querySelectorAll('[data-q]').forEach(c=>observer.observe(c))
+}
+function book(){
+ let pool=Object.keys(state.book).filter(id=>questions[id]).reverse()
+ app.innerHTML=title('错题本','已收录 '+pool.length+' 道题，重练答对后可手动移除。',pool.length?button('retry',ic('shuffle')+'随机重练','main'):'')+
+ (pool.length?list(pool):'<div class="panel empty">'+ic('book')+'<h2>还没有收录题目</h2><p>答错的题会自动出现在这里，也可以在练习时手动收录。</p>'+button('normal','去随机练习','main')+'</div>')
+ fill()
+}
+function setup(){
+ const card=(kind,text,desc,pics)=>'<section class="panel"><div class="tiles">'+pics.map(id=>'<canvas data-q="'+id+'"></canvas>').join('')+'</div><h2>'+text+'</h2><p>'+desc+'</p>'+button('start:'+kind,'开始考试 '+ic('go'),'main')+'</section>'
+ app.innerHTML=title('模拟考试','每场 10 道填空题。交卷后统一判分，错题自动保存。',state.exam?.done?button('result','上次成绩','outline'):'')+
+ '<div class="options">'+card('random','随机组卷','从 210 道局部截图题中抽取 10 个不同的标准名称，每次重新组卷。',['1-1-0','19-0-2','24-0-4'])+card('past','23 级原题','使用 23 级复习资料第 19–21 页收录的 10 张题图，随机排列。',['e133','e132','e136'])+'</div><section class="panel time">'+ic('clock')+'<label for="minutes">限时（分钟）</label><input type="number" min="0" max="180" id="minutes" value="'+state.minutes+'"><span>填 0 只计时。设置限时后，到点自动交卷，关闭页面也会继续计时。</span></section>'
+ fill()
+}
+function start(kind){
+ let minutes=Number($('minutes').value)
+ if(!Number.isInteger(minutes)||minutes<0||minutes>180){$('minutes').setCustomValidity('请输入 0 到 180 之间的整数');$('minutes').reportValidity();return}
+ state.minutes=minutes
+ let pool=[]
+ if(kind==='past')pool=shuffle(past)
+ else for(let id of shuffle(ids)){
+ if(!pool.some(k=>questions[k].a===questions[id].a))pool.push(id)
+ if(pool.length===10)break
+ }
+ state.exam={order:pool,index:0,answers:Array(10).fill(''),start:Date.now(),limit:minutes*60,kind,done:false}
+ screen='exam';render()
+}
+function updateNumbers(){
+ let s=state.exam
+ $('nums').innerHTML=s.order.map((_,i)=>button('goto:'+i,i+1,(s.answers[i]?'filled ':'')+(s.index===i?'current':''))).join('')
+}
+function exam(){
+ let s=state.exam,id=s.order[s.index],q=questions[id]
+ app.innerHTML=title(s.kind==='past'?'23 级原题':'随机模拟考试','可点击题号修改答案。交卷后查看标准答案。','<div class="row">'+ic('clock')+(s.limit?'剩余':'用时')+'<span id="clock" class="clock"></span></div>')+
+ '<div class="grid">'+view(id)+'<section class="panel answer">'+head(s,button('submit','交卷','sub'))+form(q,s.answers[s.index])+
+ '<div class="actions">'+button('goto:'+(s.index-1),'上一题','outline',s.index?'':'disabled')+(s.index===9?button('submit','交卷','main'):button('goto:'+(s.index+1),'下一题 '+ic('go'),'main'))+'</div><div class="numbers" id="nums"></div><div class="tail">'+button('leave','结束并放弃本场')+'<span>点击题号可回看</span></div></section></div>'
+ draw($('pic'),q);updateNumbers();focusInput();tick()
+}
+function elapsed(s){return Math.max(0,Math.floor((Date.now()-s.start)/1000))}
+function tick(){
+ if(screen!=='exam')return
+ let s=state.exam
+ if(!s||s.done)return
+ let sec=elapsed(s)
+ if(s.limit&&sec>=s.limit){finish(true);return}
+ if($('clock'))$('clock').textContent=fmt(s.limit?s.limit-sec:sec)
+}
+function finish(timeout=false){
+ let s=state.exam
+ if(s.done)return
+ modal.close();s.done=true;s.timeout=timeout;s.time=timeout?s.limit:elapsed(s);s.ok=0
+ s.order.forEach((id,i)=>{if(s.answers[i]===questions[id].a)s.ok++;else mark(id,true,s.answers[i])})
+ screen='result';render()
+}
+function result(){
+ let s=state.exam
+ app.innerHTML=title('答对 '+s.ok+' / 10 题',(s.timeout?'时间到，已自动交卷。':'')+'用时 '+fmt(s.time)+'，错题已收录。',button('setup','再考一次 '+ic('go'),'main'))+list(s.order,true);fill()
+}
+function render(top=true){
+ observer?.disconnect()
+ save();nav()
+ ;({normal:practice,retry:practice,book,setup,exam,result})[screen]()
+ if(top)window.scrollTo(0,0)
+}
+app.addEventListener('input',e=>{
+ if(e.target.id==='minutes'){e.target.setCustomValidity('');return}
+ if(e.target.id!=='ans')return
+ let s=current();$('error').textContent=''
+ if(screen==='exam'){s.answers[s.index]=e.target.value;updateNumbers()}
+ else s.draft=e.target.value
+ save()
+})
+function submit(){
+ let n=state.exam.answers.filter(x=>!x).length
+ dialog('确认交卷？','<p>'+(n?'还有 '+n+' 题未作答，空题将判错。':'已填写全部 10 题。')+'交卷后将显示成绩和原图。</p><div class="actions">'+button('close','继续作答','outline')+button('finish','确认交卷','main')+'</div>')
+}
+function act(cmd){
+ const [a,id]=cmd.split(':')
+ if(a==='close'){modal.close();return}
+ if(a==='zoom'){zoom(id);return}
+ if(a==='source'){source(id);return}
+ if(a==='finish'){finish();return}
+ if(a==='quit'){modal.close();state.exam=null;screen=id;render();return}
+ if(a==='leave'||screen==='exam'&&['normal','setup','book'].includes(a)){
+ dialog('放弃本场考试？','<p>这场考试的作答将被丢弃，不会记入错题本。</p><div class="actions">'+button('close','继续考试','outline')+button('quit:'+(a==='leave'?'setup':a),'放弃本场','main')+'</div>');return
+ }
+ if(['normal','setup','book','result'].includes(a)){screen=a;render();return}
+ if(a==='start'){start(id);return}
+ if(a==='submit'){submit();return}
+ if(a==='goto'){if(+id>=0&&+id<10){state.exam.index=+id;render()}return}
+ if(a==='again'){state.normal=round(ids);screen='normal';render();return}
+ if(a==='retry'||a==='single'){retry=round(id?[id]:Object.keys(state.book));screen='retry';render();return}
+ if(a==='remove'||a==='collect'){if(a==='remove')delete state.book[id];else mark(id);render(false);return}
+ if(a==='mark'){
+ let s=current(),k=s.order[s.index]
+ if(state.book[k])delete state.book[k];else mark(k)
+ render(false);return
+ }
+ if(a==='next')next()
+ if(a==='reveal'||a==='check')grade(a==='reveal')
+}
+document.addEventListener('click',e=>{const btn=e.target.closest('[data-act]');if(btn&&!btn.disabled)act(btn.dataset.act)})
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.isComposing||e.keyCode===229||e.key!=='Enter'||e.target.closest('button'))return
+ e.preventDefault();if(e.repeat)return
+ if(screen==='exam'){act(state.exam.index===9?'submit':'goto:'+(state.exam.index+1));return}
+ if(['normal','retry'].includes(screen)&&$('ans'))act(current().checked?'next':'check')
+})
+window.addEventListener('pageshow',tick);document.addEventListener('visibilitychange',tick)
+setInterval(tick,500);render()
+</script>
+</body></html>
